@@ -1,6 +1,6 @@
 import { getAuth } from "firebase/auth";
 
-const apiURL=import.meta.env.VITE_BACKEND_URL 
+const apiURL=(import.meta.env.VITE_BACKEND_URL || "") 
 
 export const publicFetch=async(endpoint, method = "GET", body=null)=>{
     // Inicializar los parámetros de la petición con el método

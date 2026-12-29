@@ -6,7 +6,7 @@ import corazonVacioNegro from "../assets/img/corazon_vacio_negro.png";
 import useGlobalReducer from "../hooks/useGlobalReducer";
 import { getAuth } from "firebase/auth";
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "");
 
 export const Feed = () => {
   const [likedPosts, setLikedPosts] = useState({});

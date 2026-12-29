@@ -2,6 +2,9 @@
 This module takes care of starting the API Server, Loading the DB and Adding the endpoints
 """
 import os
+import json
+import base64
+import re
 from flask import Flask, request, jsonify, url_for, send_from_directory
 from flask_cors import CORS
 from flask_migrate import Migrate
@@ -20,8 +23,24 @@ from cryptography import x509
 from cryptography.hazmat.backends import default_backend
 
 
-cred = credentials.Certificate(os.getenv("FIREBASE_ADMIN_KEY"))
-fb=firebase_admin.initialize_app(cred)
+def _init_firebase():
+    if firebase_admin._apps:
+        return firebase_admin.get_app()
+    raw_key = os.getenv("FIREBASE_ADMIN_KEY")
+    if not raw_key or not raw_key.strip():
+        return None
+    raw_key = raw_key.strip()
+    if raw_key.startswith("{"):
+        cred = credentials.Certificate(json.loads(raw_key))
+    elif os.path.isfile(raw_key):
+        cred = credentials.Certificate(raw_key)
+    else:
+        decoded = base64.b64decode(raw_key).decode("utf-8")
+        cred = credentials.Certificate(json.loads(decoded))
+    return firebase_admin.initialize_app(cred)
+
+
+fb = _init_firebase()
 
 
 
@@ -33,11 +52,18 @@ static_file_dir = os.path.join(os.path.dirname(
 app = Flask(__name__)
 app.url_map.strict_slashes = False
 
-CORS(app, supports_credentials=True, origins=[
+allowed_origins = [
     "https://super-waddle-r4gq474w5w9wfj9j-3000.app.github.dev/",
     "http://localhost:3000",
-    "https://appreportes-1.onrender.com"
-])
+    "http://localhost:5173",
+    "https://appreportes-1.onrender.com",
+    re.compile(r"^https://.*\.vercel\.app$"),
+]
+frontend_url = os.getenv("FRONTEND_URL")
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
+
+CORS(app, supports_credentials=True, origins=allowed_origins)
 ##### JWT Configuration
 
 app.config["JWT_SECRET_KEY"] = os.getenv("FLASK_APP_KEY")
@@ -101,6 +127,7 @@ else:
     app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:////tmp/test.db"
 
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {"pool_pre_ping": True}
 MIGRATE = Migrate(app, db, compare_type=True)
 db.init_app(app)
 

@@ -5,7 +5,7 @@ import { auth } from "../firebaseAuth";
 import { useAuth } from "../context/AuthContext";
 import logo from "../assets/img/beacon-sinfondo.png";
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "");
 
 export const Navbar = () => {
   const navigate = useNavigate();

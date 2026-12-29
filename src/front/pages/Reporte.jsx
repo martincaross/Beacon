@@ -7,7 +7,7 @@ import { getAuth } from "firebase/auth";
 import { ModalDenuncias } from "../components/ModalDenuncias";
 import { ModalComentario } from "../components/ModalComentario";
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "");
 // console.log("BACKEND_URL", BACKEND_URL);
 
 export const Reporte = () => {

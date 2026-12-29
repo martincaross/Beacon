@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }) => {
           const token = await firebaseUser.getIdToken();
 
           // Paso 1: Notificamos al backend y creamos el usuario si no existe
-          const authRes = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/firebase-auth`, {
+          const authRes = await fetch(`${(import.meta.env.VITE_BACKEND_URL || "")}/api/firebase-auth`, {
             method: "POST",
             headers: {
               Authorization: "Bearer " + token,
@@ -36,7 +36,7 @@ export const AuthProvider = ({ children }) => {
           }
 
           // Paso 2: Obtener info del usuario desde el backend
-          const infoRes = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/userinfo`, {
+          const infoRes = await fetch(`${(import.meta.env.VITE_BACKEND_URL || "")}/api/userinfo`, {
             method: "GET",
             headers: {
               Authorization: "Bearer " + token,
