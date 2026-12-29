@@ -3,7 +3,7 @@
 **Full-Stack civic issue reporting platform built with React, Vite, Python Flask, PostgreSQL, SQLAlchemy, Cloudinary, and JWT/Firebase authentication.**
 
 <p>
-  <a href="https://appreportes-1.onrender.com"><img src="https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Live Demo" /></a>
+  <a href="https://beacon-nu-olive.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-Vercel-0f172a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" /></a>
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
@@ -14,9 +14,9 @@
 
 ## Overview
 
-**Beacon** lets citizens report urban issues such as potholes, broken streetlights, or abandoned vehicles quickly from web or mobile browsers. Originally built as the final capstone project for the 4Geeks Academy Full Stack Developer program and deployed live on Render.
+**Beacon** lets citizens report urban issues such as potholes, broken streetlights, or abandoned vehicles quickly from web or mobile browsers. Originally built as the final capstone project for the 4Geeks Academy Full Stack Developer program and deployed live on Vercel (migrated from Render).
 
-**Live App:** [https://appreportes-1.onrender.com](https://appreportes-1.onrender.com)
+**Live App:** [https://beacon-nu-olive.vercel.app](https://beacon-nu-olive.vercel.app)
 
 ---
 
@@ -39,7 +39,7 @@
 | Backend | Python, Flask, SQLAlchemy, Flask-Migrate, Gunicorn (`src/wsgi.py`) |
 | Database | PostgreSQL (hosted on Neon) |
 | Auth & Media | JWT, Firebase Authentication, Cloudinary |
-| Deployment | Render (`Dockerfile.render`, `render.yaml`, `render_build.sh`) |
+| Deployment | Vercel (Vite SPA + Python Flask Serverless Function via `vercel.json` and `api/index.py`; legacy Render config retained) |
 
 ---
 
